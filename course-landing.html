@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رياضة العقل | الريادة الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1E3A5F;
+    --white: #F8F6F0;
+    --cream: #FDF8EE;
+    --text-light: #A8B8CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 20% 50%, #1E3A5F 0%, var(--navy) 60%),
+                radial-gradient(ellipse at 80% 20%, #0D2847 0%, transparent 50%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 80px);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '🧠';
+    position: absolute;
+    font-size: 30rem;
+    opacity: 0.03;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.03; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.05; }
+  }
+
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .hero-company {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.9s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .hero-title .highlight {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 300;
+    color: var(--text-light);
+    max-width: 700px;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+    animation: fadeUp 1.1s ease forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: var(--navy);
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(201,168,76,0.5);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    border: 1px solid rgba(201,168,76,0.5);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1.3s ease forwards;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .section-title span {
+    color: var(--gold);
+  }
+
+  .section-desc {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.9;
+    max-width: 600px;
+  }
+
+  /* ===== GOAL SECTION ===== */
+  .goal-section {
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .goal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .goal-text {}
+
+  .goal-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .goal-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.07);
+    transform: translateY(-4px);
+  }
+
+  .goal-card .icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .goal-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .goal-card p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== MODULES ===== */
+  .modules-section {
+    background: var(--navy);
+  }
+
+  .modules-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .modules-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .module-card {
+    background: linear-gradient(135deg, rgba(17,34,64,0.8), rgba(10,22,40,0.9));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .module-card:hover::before { opacity: 1; }
+
+  .module-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateX(-6px);
+    box-shadow: 6px 0 30px rgba(201,168,76,0.1);
+  }
+
+  .module-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .module-content h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .module-content .en-title {
+    font-size: 0.8rem;
+    color: var(--gold-dark);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .module-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .module-points li {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    padding-right: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .module-points li::before {
+    content: '▸';
+    position: absolute;
+    right: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 0.15rem;
+  }
+
+  /* ===== PROJECT SECTION ===== */
+  .project-section {
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-section::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .project-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(17,34,64,0.9) 100%);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '"';
+    position: absolute;
+    top: -1rem;
+    left: 2rem;
+    font-size: 10rem;
+    color: rgba(201,168,76,0.08);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .project-phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .phase {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.3s;
+  }
+
+  .phase:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+  }
+
+  .phase .phase-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .phase h4 { font-size: 0.9rem; color: var(--gold-light); font-weight: 600; }
+
+  footer {
+    background: #040D1A;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(168,184,204,0.5);
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 999;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0.8rem 2rem;
+  }
+
+  .nav-brand {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .goal-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .goal-cards { grid-template-columns: 1fr; }
+    .module-card { grid-template-columns: 1fr; gap: 1rem; }
+    .module-number { width: 48px; height: 48px; font-size: 1.1rem; border-radius: 10px; }
+    .hero-stats { gap: 2rem; }
+    .nav-links { display: none; }
+    .project-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">رياضة العقل</a>
+  <ul class="nav-links">
+    <li><a href="#goal">الأهداف</a></li>
+    <li><a href="#modules">المحاور</a></li>
+    <li><a href="#project">مشروع التخرج</a></li>
+    <li><a href="#trainer">المدربة</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="brand-tag">✦ رياضة العقل ✦</div>
+  <p class="hero-company">RIYADAT AL-AQL</p>
+  <h1 class="hero-title">
+    الريادة الذكية
+    <span class="highlight">تأسيس وإدارة المشاريع</span>
+    باستخدام الذكاء الاصطناعي
+  </h1>
+  <p class="hero-subtitle">
+    حوّل فكرتك إلى مشروع حقيقي بالاعتماد على أقوى أدوات الذكاء الاصطناعي لتسريع العمل ورفع جودة الإنتاج.
+  </p>
+  <div class="hero-cta">
+    <a href="#modules" class="btn-primary">استكشف المحاور</a>
+
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">وحدات تدريبية</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">30</span>
+      <span class="stat-label">ساعة تدريبية</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10</span>
+      <span class="stat-label">سيشن تفاعلي</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">تطبيق عملي</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== GOAL ===== -->
+<section class="goal-section" id="goal">
+  <div class="container">
+    <div class="goal-grid">
+      <div class="goal-text reveal">
+        <span class="section-tag">الهدف العام</span>
+        <h2 class="section-title">لمن هذا <span>الكورس؟</span></h2>
+        <p class="section-desc">
+          صُمّم هذا الكورس لتمكين رواد الأعمال، صناع المحتوى، المصممين، والمهتمين بقطاع التعليم 
+          من تحويل أفكارهم إلى مشاريع حقيقية بأقل التكاليف وأعلى الجودة.
+        </p>
+      </div>
+      <div class="goal-cards reveal">
+        <div class="goal-card">
+          <span class="icon">🚀</span>
+          <h4>رواد الأعمال</h4>
+          <p>أسّس مشروعك بخطوات واضحة ومدعومة بالذكاء الاصطناعي</p>
+        </div>
+        <div class="goal-card">
+          <span class="icon">🎨</span>
+          <h4>المصممون</h4>
+          <p>طوّر هويتك البصرية وبناء وكالة إبداعية متكاملة</p>
+        </div>
+        <div class="goal-card">
+          <span class="icon">📚</span>
+          <h4>قطاع التعليم</h4>
+          <p>أنشئ أكاديميتك التدريبية ومحتواك التعليمي باحترافية</p>
+        </div>
+        <div class="goal-card">
+          <span class="icon">✍️</span>
+          <h4>صناع المحتوى</h4>
+          <p>حوّل محتواك إلى منصة رقمية أو مشروع مستدام</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODULES ===== -->
+<section class="modules-section" id="modules">
+  <div class="container">
+    <div class="modules-header reveal">
+      <span class="section-tag">محاور الكورس</span>
+      <h2 class="section-title">الوحدات <span>التدريبية</span></h2>
+    </div>
+
+    <div class="modules-grid">
+
+      <div class="module-card reveal">
+        <div class="module-number">١</div>
+        <div class="module-content">
+          <h3>اكتشاف الأفكار وتحليل السوق</h3>
+          <div class="en-title">Ideation & Market Research</div>
+          <ul class="module-points">
+            <li>توليد أفكار مشاريع مبتكرة باستخدام النماذج اللغوية مثل Gemini</li>
+            <li>دراسة المنافسين وتحليل الفجوات في السوق بخوارزميات البحث الذكية</li>
+            <li>تحديد الجمهور المستهدف وبناء "شخصية العميل" Buyer Persona</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card reveal">
+        <div class="module-number">٢</div>
+        <div class="module-content">
+          <h3>بناء الهوية البصرية والعلامة التجارية</h3>
+          <div class="en-title">Branding & Design</div>
+          <ul class="module-points">
+            <li>تصميم الشعارات وتأسيس الهوية البصرية باستخدام Midjourney و DALL-E</li>
+            <li>تجهيز العروض التقديمية Pitch Decks للمستثمرين عبر Canva AI</li>
+            <li>صياغة الرؤية، الرسالة، وقصة العلامة التجارية باحترافية</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card reveal">
+        <div class="module-number">٣</div>
+        <div class="module-content">
+          <h3>تطوير الخدمة وصناعة المحتوى</h3>
+          <div class="en-title">Product & Content Development</div>
+          <ul class="module-points">
+            <li>تطوير المنتجات الرقمية: الحقائب التدريبية، الإنفوجرافيك، والمواد التعليمية</li>
+            <li>استخدام الذكاء الاصطناعي في هندسة المحتوى وتنظيم المناهج</li>
+            <li>إنشاء نماذج أولية MVP لاختبار جدوى المشروع بأقل جهد وتكلفة</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card reveal">
+        <div class="module-number">٤</div>
+        <div class="module-content">
+          <h3>التسويق الذكي</h3>
+          <div class="en-title">AI Marketing</div>
+          <ul class="module-points">
+            <li>تصميم خطة تسويقية ومحتوى متكامل لمنصات التواصل الاجتماعي</li>
+            <li>كتابة النصوص الإعلانية Copywriting المقنعة والمنشورات التفاعلية</li>
+            <li>توليد الصور وتصميم الملصقات الترويجية للحملات الإعلانية</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module-card reveal">
+        <div class="module-number">٥</div>
+        <div class="module-content">
+          <h3>التشغيل والأتمتة</h3>
+          <div class="en-title">Operations & Automation</div>
+          <ul class="module-points">
+            <li>إدارة خدمة العملاء والرد على الاستفسارات باستخدام روبوتات الدردشة Chatbots</li>
+            <li>أتمتة المهام اليومية المتكررة لتفريغ وقت رائد الأعمال للتركيز على النمو</li>
+            <li>أدوات الذكاء الاصطناعي المساعدة في إدارة المشاريع وتتبع الأداء</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== GRADUATION PROJECT ===== -->
+<section class="project-section" id="project">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">الختام التطبيقي</span>
+      <h2 class="section-title">مشروع التخرج <span>التطبيقي</span></h2>
+      <p class="section-desc">Hands-on Project</p>
+    </div>
+
+    <div class="project-card reveal">
+      <p style="font-size:1.05rem; line-height:2; color:var(--text-light); position:relative; z-index:1;">
+        يقوم كل متدرب في نهاية الكورس ببناء <strong style="color:var(--gold-light);">"نموذج عمل أولي" متكامل</strong> لمشروعه الخاص،
+        بدءاً من الفكرة وتصميم الشعار، مروراً بتجهيز أول منتج أو خدمة، وصولاً إلى خطة التسويق —
+        بحيث يكون كل عنصر قد تم إنجازه أو تحسينه باستخدام أداة من أدوات الذكاء الاصطناعي المكتسبة.
+      </p>
+
+      <div class="project-phases">
+        <div class="phase">
+          <div class="phase-icon">💡</div>
+          <h4>الفكرة والتحليل</h4>
+        </div>
+        <div class="phase">
+          <div class="phase-icon">🎨</div>
+          <h4>الهوية والشعار</h4>
+        </div>
+        <div class="phase">
+          <div class="phase-icon">📦</div>
+          <h4>المنتج أو الخدمة</h4>
+        </div>
+        <div class="phase">
+          <div class="phase-icon">📣</div>
+          <h4>خطة التسويق</h4>
+        </div>
+        <div class="phase">
+          <div class="phase-icon">🚀</div>
+          <h4>الإطلاق والتشغيل</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-brand">رياضة العقل</div>
+  <p class="footer-copy">© 2025 رياضة العقل — جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
